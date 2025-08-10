@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqua Lens - Swimming Photography Portfolio</title>
+    <meta name="description" content="Professional swimming photography capturing the grace, power, and beauty of aquatic sports">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://fav.farm/🏊" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ocean': {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        'aqua': '#00d4ff',
+                        'deep-sea': '#003d5b',
+                    },
+                    fontFamily: {
+                        'bebas': ['Bebas Neue', 'cursive'],
+                        'mont': ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'wave': 'wave 8s ease-in-out infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'ripple': 'ripple 2s ease-out',
+                        'bubble': 'bubble 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        wave: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '33%': { transform: 'translateY(-10px) rotate(1deg)' },
+                            '66%': { transform: 'translateY(5px) rotate(-1deg)' },
+                        },
+                        ripple: {
+                            '0%': { transform: 'scale(1)', opacity: '1' },
+                            '100%': { transform: 'scale(1.5)', opacity: '0' },
+                        },
+                        bubble: {
+                            '0%': { transform: 'translateY(100vh) scale(0)' },
+                            '10%': { transform: 'translateY(90vh) scale(0.5)' },
+                            '100%': { transform: 'translateY(-10vh) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="font-mont bg-gradient-to-b from-ocean-50 to-white overflow-x-hidden">
+    
+    <!-- Animated Water Bubbles Background -->
+    <div class="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+        <div class="bubble bubble-4"></div>
+        <div class="bubble bubble-5"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-nav z-50" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand font-bebas text-3xl text-ocean-700 hover:text-aqua transition-colors" href="#home">
+                <i class="bi bi-water me-2"></i>AQUA LENS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link px-3 text-ocean-700 hover:text-aqua transition-colors" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 text-ocean-700 hover:text-aqua transition-colors" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 text-ocean-700 hover:text-aqua transition-colors" href="#categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 text-ocean-700 hover:text-aqua transition-colors" href="#featured">Featured</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 text-ocean-700 hover:text-aqua transition-colors" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section with Wave Animation -->
+    <section id="home" class="min-vh-100 d-flex align-items-center position-relative hero-section">
+        <div class="wave-container">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
+                <defs>
+                    <path id="wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path>
+                </defs>
+                <g class="wave-parallax">
+                    <use href="#wave" x="48" y="0" fill="rgba(14, 165, 233, 0.7)"></use>
+                    <use href="#wave" x="48" y="3" fill="rgba(14, 165, 233, 0.5)"></use>
+                    <use href="#wave" x="48" y="5" fill="rgba(14, 165, 233, 0.3)"></use>
+                    <use href="#wave" x="48" y="7" fill="rgba(14, 165, 233, 0.2)"></use>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="container text-center position-relative z-10">
+            <h1 class="font-bebas display-1 text-ocean-900 mb-3 animate-float">
+                CAPTURING THE SPIRIT OF SWIMMING
+            </h1>
+            <p class="lead text-ocean-700 mb-4 max-w-2xl mx-auto">
+                Professional swimming photography showcasing athletes in their element. 
+                From competitive races to synchronized artistry, every splash tells a story.
+            </p>
+            <div class="d-flex gap-3 justify-content-center">
+                <a href="#gallery" class="btn btn-ocean btn-lg">
+                    <i class="bi bi-images me-2"></i>View Gallery
+                </a>
+                <a href="#contact" class="btn btn-outline-ocean btn-lg">
+                    <i class="bi bi-camera me-2"></i>Book Session
+                </a>
+            </div>
+        </div>
+        
+        <!-- Floating hero images -->
+        <div class="hero-images">
+            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=400" alt="Swimmer diving" class="hero-img hero-img-1">
+            <img src="https://images.unsplash.com/photo-1519315901367-f34ff9154487?w=400" alt="Freestyle stroke" class="hero-img hero-img-2">
+            <img src="https://images.unsplash.com/photo-1600965962361-9035dbfd1c50?w=400" alt="Butterfly stroke" class="hero-img hero-img-3">
+        </div>
+    </section>
+    
+    <!-- Main Gallery Grid -->
+    <section id="gallery" class="py-5 position-relative">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="font-bebas display-4 text-ocean-900">SWIMMING GALLERY</h2>
+                <div class="water-line mx-auto"></div>
+                <p class="text-ocean-600 mt-3">Click on any image to view in full resolution</p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="competitive">Competitive</button>
+                <button class="filter-btn" data-filter="training">Training</button>
+                <button class="filter-btn" data-filter="underwater">Underwater</button>
+                <button class="filter-btn" data-filter="synchronized">Synchronized</button>
+                <button class="filter-btn" data-filter="kids">Kids</button>
+            </div>
+            
+            <!-- Masonry Grid Gallery -->
+            <div class="gallery-grid">
+                <!-- Row 1 -->
+                <div class="gallery-item" data-category="competitive">
+                    <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800" alt="Olympic swimmer diving">
+                    <div class="gallery-overlay">
+                        <h4>Championship Dive</h4>
+                        <p>Olympic Trials 2023</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item gallery-item-wide" data-category="training">
+                    <img src="https://images.unsplash.com/photo-1519315901367-f34ff9154487?w=800" alt="Swimming training session">
+                    <div class="gallery-overlay">
+                        <h4>Morning Training</h4>
+                        <p>Elite Squad Practice</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="underwater">
+                    <img src="https://images.unsplash.com/photo-1600965962361-9035dbfd1c50?w=800" alt="Underwater swimming shot">
+                    <div class="gallery-overlay">
+                        <h4>Beneath the Surface</h4>
+                        <p>Underwater Excellence</p>
+                    </div>
+                </div>
+                
+                <!-- Row 2 -->
+                <div class="gallery-item gallery-item-tall" data-category="synchronized">
+                    <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?w=800" alt="Synchronized swimming">
+                    <div class="gallery-overlay">
+                        <h4>Perfect Synchronization</h4>
+                        <p>Team Performance</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="competitive">
+                    <img src="https://images.unsplash.com/photo-1560090995-01632a28895b?w=800" alt="Butterfly stroke">
+                    <div class="gallery-overlay">
+                        <h4>Butterfly Power</h4>
+                        <p>National Championships</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="kids">
+                    <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800" alt="Kids swimming lesson">
+                    <div class="gallery-overlay">
+                        <h4>Future Champions</h4>
+                        <p>Youth Program</p>
+                    </div>
+                </div>
+                
+                <!-- Row 3 -->
+                <div class="gallery-item" data-category="training">
+                    <img src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=800" alt="Pool training">
+                    <div class="gallery-overlay">
+                        <h4>Technique Training</h4>
+                        <p>Perfecting Form</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item gallery-item-wide" data-category="competitive">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800" alt="Swimming race finish">
+                    <div class="gallery-overlay">
+                        <h4>Photo Finish</h4>
+                        <p>World Championships</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="underwater">
+                    <img src="https://images.unsplash.com/photo-1569163139394-de4798aa62b6?w=800" alt="Underwater portrait">
+                    <div class="gallery-overlay">
+                        <h4>Aquatic Grace</h4>
+                        <p>Underwater Portrait</p>
+                    </div>
+                </div>
+                
+                <!-- Row 4 -->
+                <div class="gallery-item gallery-item-wide" data-category="synchronized">
+                    <img src="https://images.unsplash.com/photo-1622599512051-16f55a1234d0?w=800" alt="Synchronized team">
+                    <div class="gallery-overlay">
+                        <h4>Team Harmony</h4>
+                        <p>Synchronized Swimming</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="kids">
+                    <img src="https://images.unsplash.com/photo-1600965962102-9d260a71890d?w=800" alt="Children swimming">
+                    <div class="gallery-overlay">
+                        <h4>Joy in Water</h4>
+                        <p>Kids Swimming Class</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item gallery-item-tall" data-category="competitive">
+                    <img src="https://images.unsplash.com/photo-1560089000-7433a4ebbd64?w=800" alt="Backstroke swimmer">
+                    <div class="gallery-overlay">
+                        <h4>Backstroke Champion</h4>
+                        <p>Record Breaking Moment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Categories Showcase -->
+    <section id="categories" class="py-5 bg-gradient-to-b from-ocean-50 to-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="font-bebas display-4 text-ocean-900">PHOTOGRAPHY CATEGORIES</h2>
+                <div class="water-line mx-auto"></div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1519315901367-f34ff9154487?w=600" alt="Competition">
+                            <div class="water-effect"></div>
+                        </div>
+                        <h3 class="font-bebas text-2xl text-ocean-800 mt-3">COMPETITION</h3>
+                        <p class="text-ocean-600">High-energy shots capturing the intensity of competitive swimming events.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1600965962361-9035dbfd1c50?w=600" alt="Underwater">
+                            <div class="water-effect"></div>
+                        </div>
+                        <h3 class="font-bebas text-2xl text-ocean-800 mt-3">UNDERWATER</h3>
+                        <p class="text-ocean-600">Stunning underwater photography showcasing the beauty beneath the surface.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?w=600" alt="Training">
+                            <div class="water-effect"></div>
+                        </div>
+                        <h3 class="font-bebas text-2xl text-ocean-800 mt-3">TRAINING</h3>
+                        <p class="text-ocean-600">Behind-the-scenes moments of dedication and hard work in training sessions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Section - Horizontal Scroll -->
+    <section id="featured" class="py-5 overflow-hidden">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="font-bebas display-4 text-ocean-900">FEATURED SHOTS</h2>
+                <div class="water-line mx-auto"></div>
+                <p class="text-ocean-600 mt-3">Award-winning photography from major swimming events</p>
+            </div>
+        </div>
+        
+        <div class="featured-scroll">
+            <div class="featured-track">
+                <div class="featured-item">
+                    <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600" alt="Featured 1">
+                    <div class="featured-info">
+                        <h4>World Championships 2023</h4>
+                        <p>Gold Medal Moment</p>
+                    </div>
+                </div>
+                <div class="featured-item">
+                    <img src="https://images.unsplash.com/photo-1560090995-01632a28895b?w=600" alt="Featured 2">
+                    <div class="featured-info">
+                        <h4>Olympic Trials</h4>
+                        <p>Breaking Records</p>
+                    </div>
+                </div>
+                <div class="featured-item">
+                    <img src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=600" alt="Featured 3">
+                    <div class="featured-info">
+                        <h4>National Swimming League</h4>
+                        <p>Team Victory</p>
+                    </div>
+                </div>
+                <div class="featured-item">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="Featured 4">
+                    <div class="featured-info">
+                        <h4>Youth Championships</h4>
+                        <p>Rising Stars</p>
+                    </div>
+                </div>
+                <div class="featured-item">
+                    <img src="https://images.unsplash.com/photo-1622599512051-16f55a1234d0?w=600" alt="Featured 5">
+                    <div class="featured-info">
+                        <h4>Synchronized Swimming</h4>
+                        <p>Perfect Harmony</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-gradient-to-b from-white to-ocean-50">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="font-bebas display-4 text-ocean-900 mb-4">LET'S CREATE SOMETHING AMAZING</h2>
+                    <p class="text-ocean-700 mb-4">
+                        Whether you're an athlete, coach, or swimming enthusiast, I'm here to capture your aquatic moments. 
+                        From competitive events to personal photoshoots, let's create stunning visual stories together.
+                    </p>
+                    
+                    <div class="contact-info">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-envelope-fill text-ocean-600 fs-4 me-3"></i>
+                            <span class="text-ocean-700">photos@aqualens.com</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-phone-fill text-ocean-600 fs-4 me-3"></i>
+                            <span class="text-ocean-700">+1 (555) 123-4567</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="bi bi-geo-alt-fill text-ocean-600 fs-4 me-3"></i>
+                            <span class="text-ocean-700">Aquatic Center, Swimming Lane 1</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links d-flex gap-3">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="contact-form-wrapper">
+                        <form id="contactForm" class="contact-form">
+                            <div class="mb-3">
+                                <input type="text" class="form-control water-input" placeholder="Your Name" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control water-input" placeholder="Your Email" required>
+                            </div>
+                            <div class="mb-3">
+                                <select class="form-control water-input">
+                                    <option value="">Select Service</option>
+                                    <option>Event Photography</option>
+                                    <option>Personal Photoshoot</option>
+                                    <option>Team Photography</option>
+                                    <option>Underwater Session</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control water-input" rows="4" placeholder="Tell me about your project"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-ocean btn-lg w-100">
+                                <i class="bi bi-send me-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-4 bg-deep-sea text-white">
+        <div class="container text-center">
+            <p class="mb-0">© 2024 Aqua Lens Photography. Capturing swimming excellence.</p>
+        </div>
+    </footer>
+    
+    <!-- Lightbox Modal -->
+    <div class="modal fade" id="lightboxModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-50" data-bs-dismiss="modal"></button>
+                    <img id="lightboxImage" src="" alt="Full size image" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html> 
